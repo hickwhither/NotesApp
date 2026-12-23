@@ -10,7 +10,7 @@ app.use(express.json());
 
 // Health check
 app.get('/', (req, res) => {
-  res.send('SERN Notes API is running!');
+  res.send('Notes API is running!');
 });
 
 app.use('/api/notes', noteRoutes);

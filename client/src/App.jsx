@@ -34,7 +34,7 @@ export default function App() {
   return (
     <div className="bg-light min-vh-100 py-4">
       <div className="container" style={{ maxWidth: '860px' }}>
-        <h1 className="text-center fw-bold mb-4">SERN Notes App</h1>
+        <h1 className="text-center fw-bold mb-4">Notes App</h1>
 
         <NoteForm
           title={title}
