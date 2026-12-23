@@ -1,0 +1,52 @@
+export default function NoteForm({
+  title,
+  content,
+  editingId,
+  onTitleChange,
+  onContentChange,
+  onSubmit,
+  onCancel,
+}) {
+  return (
+    <div className="card shadow-sm border-0 mb-4">
+      <div className="card-body">
+        <form onSubmit={onSubmit}>
+          <div className="mb-3">
+            <label className="form-label fw-semibold">Title</label>
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Enter note title..."
+              value={title}
+              onChange={(e) => onTitleChange(e.target.value)}
+            />
+          </div>
+          <div className="mb-3">
+            <label className="form-label fw-semibold">Content</label>
+            <textarea
+              rows="4"
+              className="form-control"
+              placeholder="Enter note content..."
+              value={content}
+              onChange={(e) => onContentChange(e.target.value)}
+            />
+          </div>
+          <div className="d-flex gap-2">
+            <button type="submit" className="btn btn-primary">
+              {editingId ? 'Update Note' : 'Add Note'}
+            </button>
+            {editingId && (
+              <button
+                type="button"
+                className="btn btn-outline-secondary"
+                onClick={onCancel}
+              >
+                Cancel
+              </button>
+            )}
+          </div>
+        </form>
+      </div>
+    </div>
+  );
+}
