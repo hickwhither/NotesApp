@@ -28,6 +28,7 @@ export const noteRepository = {
   },
 
   remove(id) {
-    db.prepare('DELETE FROM notes WHERE id = ?').run(id);
+    const info = db.prepare('DELETE FROM notes WHERE id = ?').run(id);
+    return info.changes > 0;
   },
 };

@@ -22,9 +22,13 @@ export default function NoteForm({
             />
           </div>
           <div className="mb-3">
-            <label className="form-label fw-semibold">Content</label>
+            <div className="d-flex justify-content-between align-items-center">
+              <label className="form-label fw-semibold mb-1">Content</label>
+              <small className="text-muted">{content.length}/1000</small>
+            </div>
             <textarea
               rows="4"
+              maxLength={1000}
               className="form-control"
               placeholder="Enter note content..."
               value={content}

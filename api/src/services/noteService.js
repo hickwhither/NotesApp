@@ -8,12 +8,19 @@ class AppError extends Error {
 }
 
 function validateNoteInput(title, content) {
-  if (!title?.trim() || !content?.trim()) {
-    throw new AppError('Please provide both title and content.', 400);
+  if (typeof title !== 'string' || !title.trim()) {
+    throw new AppError('Title is required.', 400);
+  }
+  if (typeof content !== 'string' || !content.trim()) {
+    throw new AppError('Content is required.', 400);
+  }
+  const trimmedContent = content.trim();
+  if (trimmedContent.length > 1000) {
+    throw new AppError('Content must be at most 1000 characters.', 400);
   }
   return {
     title: title.trim(),
-    content: content.trim(),
+    content: trimmedContent,
   };
 }
 
@@ -29,11 +36,18 @@ export const noteService = {
 
   async updateNote(id, title, content) {
     const validData = validateNoteInput(title, content);
-    return noteRepository.update(id, validData);
+    const updated = noteRepository.update(id, validData);
+    if (!updated) {
+      throw new AppError('Note not found.', 404);
+    }
+    return updated;
   },
 
   async deleteNote(id) {
-    await noteRepository.remove(id);
+    const deleted = noteRepository.remove(id);
+    if (!deleted) {
+      throw new AppError('Note not found.', 404);
+    }
     return { message: 'Note deleted successfully.' };
   },
 };

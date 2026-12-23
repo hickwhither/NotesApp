@@ -25,8 +25,16 @@ export function useNotes() {
   }, [fetchNotes]);
 
   const saveNote = async (editingId, { title, content }) => {
-    if (!title.trim() || !content.trim()) {
-      setError('Title and content cannot be empty.');
+    if (!title.trim()) {
+      setError('Title is required.');
+      return false;
+    }
+    if (!content.trim()) {
+      setError('Content is required.');
+      return false;
+    }
+    if (content.trim().length > 1000) {
+      setError('Content must be at most 1000 characters.');
       return false;
     }
 
@@ -41,7 +49,7 @@ export function useNotes() {
       }
       return true;
     } catch (err) {
-      setError('Failed to save note. Please check the server.');
+      setError(err.response?.data?.error || 'Failed to save note. Please check the server.');
       console.error(err);
       return false;
     }
