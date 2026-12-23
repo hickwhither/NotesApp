@@ -1,53 +1,55 @@
 export default function NoteForm({
   title,
   content,
-  editingId,
   onTitleChange,
   onContentChange,
   onSubmit,
-  onCancel,
 }) {
   return (
-    <div className="card shadow-sm border-0 mb-4">
+    <div className="card bg-base-100 shadow-sm mb-6">
       <div className="card-body">
-        <form onSubmit={onSubmit}>
-          <div className="mb-3">
-            <label className="form-label fw-semibold">Title</label>
+        <h2 className="card-title text-lg font-bold mb-2">Create a Note</h2>
+        <form onSubmit={onSubmit} className="space-y-4">
+          <fieldset className="fieldset">
+            <legend className="fieldset-legend text-xs uppercase tracking-wider opacity-70">
+              Title
+            </legend>
             <input
               type="text"
-              className="form-control"
+              className="input input-bordered w-full input-lg"
               placeholder="Enter note title..."
               value={title}
               onChange={(e) => onTitleChange(e.target.value)}
             />
-          </div>
-          <div className="mb-3">
-            <div className="d-flex justify-content-between align-items-center">
-              <label className="form-label fw-semibold mb-1">Content</label>
-              <small className="text-muted">{content.length}/1000</small>
+          </fieldset>
+
+          <fieldset className="fieldset">
+            <div className="flex justify-between items-center">
+              <legend className="fieldset-legend text-xs uppercase tracking-wider opacity-70">
+                Content
+              </legend>
+              <span
+                className={`badge badge-sm ${
+                  content.length >= 950 ? 'badge-warning' : 'badge-ghost'
+                }`}
+              >
+                {content.length}/1000
+              </span>
             </div>
             <textarea
               rows="4"
               maxLength={1000}
-              className="form-control"
-              placeholder="Enter note content..."
+              className="textarea textarea-bordered w-full"
+              placeholder="Write your note here..."
               value={content}
               onChange={(e) => onContentChange(e.target.value)}
             />
-          </div>
-          <div className="d-flex gap-2">
+          </fieldset>
+
+          <div className="card-actions">
             <button type="submit" className="btn btn-primary">
-              {editingId ? 'Update Note' : 'Add Note'}
+              Add Note
             </button>
-            {editingId && (
-              <button
-                type="button"
-                className="btn btn-outline-secondary"
-                onClick={onCancel}
-              >
-                Cancel
-              </button>
-            )}
           </div>
         </form>
       </div>

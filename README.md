@@ -1,7 +1,7 @@
 # NotesApp full stack
 Name: Bùi Thiệu Khiêm \
 ID: 26560030
-- Frontend (`client/`): React 19, Vite 8, Axios, Bootstrap 6
+- Frontend (`client/`): React 19, Vite 8, Axios, DaisyUI
 - Backend (`api/`): Node.js, Express 5, SQLite, CORS, dotenv
 
 ## Usage
