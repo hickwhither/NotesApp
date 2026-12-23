@@ -5,7 +5,7 @@ import { errorHandler } from './middlewares/errorHandler.js';
 
 const app = express();
 
-app.use(cors({ origin: process.env.ORIGIN_URL }));
+app.use(cors({ origin: process.env.ORIGIN_URL || 'http://localhost:5173' }));
 app.use(express.json());
 
 // Health check
